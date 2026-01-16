@@ -1,0 +1,20 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}
+    {{ title }}
+{% endblock %}
+
+{% block body %}
+
+    
+    <div class="entry_content">
+        {{ content|safe }}
+    </div>
+
+    
+    <br>
+    <a href="{% url 'encyclopedia:random' %}" class="btn btn-secondary">
+        Get Another Random Page
+    </a>
+
+{% endblock %}

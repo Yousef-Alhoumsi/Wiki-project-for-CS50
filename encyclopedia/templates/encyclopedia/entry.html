@@ -1,0 +1,35 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}
+    {{ title }}
+{% endblock %}
+
+{% block body %}
+
+    
+    {% if content %}
+        <div class="entry-content">
+            {{ content|safe }}
+        </div>
+    {% endif %}
+
+    
+    {% if results %}
+        <h2>Search Results</h2>
+        <ul>
+            {% for result in results %}
+                <li>
+                    <a href="{% url 'encyclopedia:entry' result %}">{{ result }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    
+    {% if noResult %}
+        <div class="alert alert-warning">
+            <h1>{{ noResult }}</h1>
+        </div>
+    {% endif %}
+
+{% endblock %}
